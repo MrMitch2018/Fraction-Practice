@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraction Generator</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #f0f2f5; }
+        .container { text-align: center; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        #problem { font-size: 2.5rem; margin: 1rem 0; font-weight: bold; }
+        #answer { font-size: 1.5rem; color: #555; margin-bottom: 1.5rem; display: none; }
+        button { padding: 10px 20px; font-size: 1rem; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 5px; }
+        button:hover { background-color: #0056b3; }
+        .fraction { display: inline-block; vertical-align: middle; text-align: center; margin: 0 0.2em; }
+        .numerator { border-bottom: 2px solid black; padding: 0 2px; }
+        .denominator { padding: 0 2px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Fraction Problem</h2>
+    <div id="problem">Click the button!</div>
+    <div id="answer"></div>
+    <button onclick="generateProblem()">New Problem</button>
+</div>
+
+<script>
+    // Greatest Common Divisor
+    function gcd(a, b) {
+        return b ? gcd(b, a % b) : a;
+    }
+
+    // Simplify Fraction
+    function simplify(numerator, denominator) {
+        let common = gcd(Math.abs(numerator), Math.abs(denominator));
+        return [numerator / common, denominator / common];
+    }
+
+    function generateProblem() {
+        // Generate random numbers (1-12 for reasonable difficulty)
+        let n1 = Math.floor(Math.random() * 10) + 2;
+        let d1 = Math.floor(Math.random() * 10) + 2;
+        let n2 = Math.floor(Math.random() * 10) + 2;
+        let d2 = Math.floor(Math.random() * 10) + 2;
+        
+        // Randomly choose addition or subtraction
+        let isAddition = Math.random() > 0.5;
+        let op = isAddition ? '+' : '-';
+
+        // Calculate Result
+        let resNum, resDen;
+        if (isAddition) {
+            resNum = n1 * d2 + n2 * d1;
+            resDen = d1 * d2;
+        } else {
+            resNum = n1 * d2 - n2 * d1;
+            resDen = d1 * d2;
+        }
+        
+        [resNum, resDen] = simplify(resNum, resDen);
+
+        // Display Problem
+        document.getElementById('problem').innerHTML = `
+            <span class="fraction"><span class="numerator">${n1}</span><span class="denominator">${d1}</span></span>
+            ${op}
+            <span class="fraction"><span class="numerator">${n2}</span><span class="denominator">${d2}</span></span>
+        `;
+        
+        // Setup Answer
+        document.getElementById('answer').style.display = 'block';
+        document.getElementById('answer').innerHTML = `Answer: ${resNum}/${resDen}`;
+    }
+</script>
+
+</body>
+</html>
